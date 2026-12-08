@@ -82,7 +82,7 @@ class CommandsCfg:
             pos_z=(0.3, 0.5),
             roll=(-math.pi / 6, math.pi / 6),
             pitch=(3 * math.pi / 2, 3 * math.pi / 2),
-            yaw=(8 * math.pi / 9, 10 * math.pi / 9),
+            yaw=(8 * math.pi / 9, 9 * math.pi / 9),
         ),
     )
 
