@@ -19,3 +19,6 @@ outputs
 .vscode
 */tutorials/
 datasets
+**/*.egg-info/
+/build/
+/dist/
