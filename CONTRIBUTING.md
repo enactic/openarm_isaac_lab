@@ -2,17 +2,17 @@
 
 ## Did you find a bug?
 
-Please report it to [GitHub Issues](https://github.com/enactic/openarm_isaac_lab/issues/new?template=1-bug-report.yml)!
+Please report it to [GitHub Issues](https://github.com/enactic/openarm_isaac_lab/issues/new)!
 
 ## Did you have a feature request?
 
-Please share it to [GitHub Issues](https://github.com/enactic/openarm_isaac_lab/issues/new?template=2-feature-request.yml)!
+Please share it to [GitHub Issues](https://github.com/enactic/openarm_isaac_lab/issues/new)!
 
 ## Did you write a patch?
 
 Please open a pull request with it!
 
-Please make sure to review [our license](https://github.com/enactic/openarm_isaac_lab/blob/main/LICENSE.txt) before you open a pull request.
+Please make sure to review [our license](LICENSE.txt) before you open a pull request.
 
 ## Others?
 
