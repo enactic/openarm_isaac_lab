@@ -22,7 +22,7 @@ from isaaclab.sensors import FrameTransformerCfg
 from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
 from isaaclab.utils import configclass
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
-from isaaclab_physx.sim.schemas import PhysxArticulationCfg, PhysxRigidBodyCfg
+from isaaclab_physx.sim.schemas import PhysxRigidBodyCfg
 
 from ... import mdp
 from ...lift_env_cfg import (
@@ -64,7 +64,6 @@ class OpenArmCubeLiftEnvCfg(LiftEnvCfg):
 
         # Set OpenArm as robot
         self.scene.robot = OPEN_ARM_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
-        self.scene.robot.spawn.articulation_props = [PhysxArticulationCfg(enabled_self_collisions=True)]
         self.scene.robot.init_state.joint_pos.update(READY_POSE)
         # The gripper hovers just above the table, so the shoulder pitch joint2 only raises the upper arm and the
         # elbow joint4 only straightens, which lifts the hand; joint1 turns the arm about the vertical by up to

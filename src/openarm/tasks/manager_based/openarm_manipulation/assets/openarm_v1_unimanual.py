@@ -15,7 +15,8 @@
 import isaaclab.sim as sim_utils
 from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets.articulation import ArticulationCfg
-from isaaclab_physx.sim.schemas import PhysxRigidBodyCfg
+from isaaclab_newton.sim.schemas import NewtonArticulationCfg
+from isaaclab_physx.sim.schemas import PhysxArticulationCfg, PhysxRigidBodyCfg
 
 from ..asset_paths import asset_usd_path, spawn_openarm
 
@@ -28,6 +29,10 @@ OPEN_ARM_CFG = ArticulationCfg(
         usd_path=asset_usd_path("v1_single"),
         func=spawn_openarm,
         rigid_props=PhysxRigidBodyCfg(),
+        articulation_props=[
+            PhysxArticulationCfg(enabled_self_collisions=False),
+            NewtonArticulationCfg(self_collision_enabled=False),
+        ],
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         joint_pos={

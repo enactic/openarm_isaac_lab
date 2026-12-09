@@ -15,7 +15,6 @@
 from isaaclab.sensors import FrameTransformerCfg
 from isaaclab.sensors.frame_transformer.frame_transformer_cfg import OffsetCfg
 from isaaclab.utils import configclass
-from isaaclab_physx.sim.schemas import PhysxArticulationCfg
 
 from ... import mdp
 
@@ -46,7 +45,6 @@ class OpenArmCabinetEnvCfg(CabinetEnvCfg):
 
         # Set OpenArm as robot
         self.scene.robot = OPEN_ARM_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
-        self.scene.robot.spawn.articulation_props = [PhysxArticulationCfg(enabled_self_collisions=True)]
 
         # Set Actions for the specific robot type (OpenArm)
         self.actions.arm_action = GravityCompensatedJointPositionActionCfg(
