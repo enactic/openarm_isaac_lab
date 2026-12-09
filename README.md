@@ -81,7 +81,7 @@ isaaclab list_envs --keyword OpenArm
 
 The keyword filter also lists OpenArm environments from Isaac Lab itself. The [task catalog](#tasks) identifies the environments supplied by this project.
 
-On first use, the package downloads its pinned [OpenArm 2026.12.01_00 USD library](https://huggingface.co/datasets/enactic/openarm-isaac-assets/tree/58598e637d715e43bf88bab35025bb265e2dc5bd/OpenArm_Library/usd). Set `HF_HUB_OFFLINE=1` to reuse a complete cached download, or point `OPENARM_USD_DIR` at the `usd` directory of an unpacked library.
+On first use, the package downloads its pinned [OpenArm 2026.12.03_01 USD library](https://huggingface.co/datasets/enactic/openarm-isaac-assets/tree/f1a5be64ad13e00c35b07f1e1f15c39a0a2fe34a/OpenArm_Library/usd). Set `HF_HUB_OFFLINE=1` to reuse a complete cached download, or point `OPENARM_USD_DIR` at the `usd` directory of an unpacked library.
 
 ## Train and play
 

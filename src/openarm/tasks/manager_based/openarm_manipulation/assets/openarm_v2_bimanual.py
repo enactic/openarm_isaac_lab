@@ -46,9 +46,7 @@ ARM_BODY_NAMES = [
 ]
 
 
-# The bodies of the pedestal robot other than the arms that have colliders: the torso on the pedestal and the head
-# mount. The arms can hit them where self-collision is simulated: always on PhysX, and on Newton where a task turns
-# it on.
+# Torso and head mount used as filter partners for the pedestal robot's arm contact sensors.
 NON_ARM_BODIES = ["openarm_body_link0", "openarm_body_zed_support_base_link"]
 
 

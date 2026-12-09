@@ -61,8 +61,7 @@ CELL_TABLETOP_COLLIDERS = [
         "table_front_ramp_collision/table_front_ramp",
     )
 ]
-# The robot's own bodies with colliders other than the two arms. Contact with them needs self-collision, which the
-# PhysX variant has and the Cell tasks turn on for Newton.
+# Robot bodies outside the arms that participate in the Cell tasks' self-contact checks.
 CELL_NON_ARM_BODIES = [LIFTER_BODY_NAME, "openarm_body_zed_support_base_link"]
 
 

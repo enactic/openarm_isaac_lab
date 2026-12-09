@@ -17,6 +17,7 @@
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.sensors import FrameTransformerCfg, OffsetCfg
 from isaaclab.utils import configclass
+from isaaclab_physx.sim.schemas import PhysxArticulationCfg
 
 from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import (
     FINGER_OPEN,
@@ -48,6 +49,7 @@ class OpenArmV2CabinetEnvCfg(OpenArmCabinetEnvCfg):
 
         self.scene.robot = OPEN_ARM_V2_BIMANUAL_CFG.copy()
         self.scene.robot.prim_path = "{ENV_REGEX_NS}/Robot"
+        self.scene.robot.spawn.articulation_props = [PhysxArticulationCfg(enabled_self_collisions=True)]
         # Face the drawer with the gripper open and the fingers side by side, as in the V1 task.
         self.scene.robot.init_state.joint_pos.update(
             {

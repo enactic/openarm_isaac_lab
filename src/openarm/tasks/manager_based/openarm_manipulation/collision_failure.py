@@ -26,6 +26,7 @@ from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.sensors import ContactSensorCfg
 from isaaclab_newton.sim.schemas import NewtonArticulationCfg
+from isaaclab_physx.sim.schemas import PhysxArticulationCfg
 
 from .assets.openarm_v2_bimanual import ARM_BODY_NAMES, NON_ARM_BODIES
 from .assets.openarm_v2_cell import CELL_NON_ARM_BODIES, CELL_STRUCTURE_COLLIDERS, cell_contact_sensor_cfg
@@ -66,8 +67,7 @@ def self_contact_sensor_cfgs(history_length, other_bodies, robot_path="{ENV_REGE
 def use_collision_failure(cfg, cell=False):
     """End an episode as a failure with a penalty of 10 when an arm touches the robot or, in the Cell, the enclosure.
 
-    Call it after the robot, the physics step and the decimation are set. It turns on the robot's self-collision on
-    both backends: the PhysX variants of the assets simulate it already, their Newton variants turn it off.
+    Call it after the robot, physics step and decimation are set. Both backends enable robot self-collision.
     """
     robot = cfg.scene.robot.spawn
     robot.activate_contact_sensors = True
@@ -75,7 +75,10 @@ def use_collision_failure(cfg, cell=False):
         # Keep the solver settings the Cell asset states; this property also reaches Newton.
         robot.articulation_props.enabled_self_collisions = True
     else:
-        robot.articulation_props = [NewtonArticulationCfg(self_collision_enabled=True)]
+        robot.articulation_props = [
+            PhysxArticulationCfg(enabled_self_collisions=True),
+            NewtonArticulationCfg(self_collision_enabled=True),
+        ]
     sensors = self_contact_sensor_cfgs(cfg.decimation, CELL_NON_ARM_BODIES if cell else NON_ARM_BODIES)
     for name, sensor in sensors.items():
         setattr(cfg.scene, name, sensor)

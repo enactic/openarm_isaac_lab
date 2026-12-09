@@ -16,6 +16,7 @@
 
 from isaaclab.utils import configclass
 from isaaclab_newton.sim.schemas import NewtonArticulationCfg
+from isaaclab_physx.sim.schemas import PhysxArticulationCfg
 
 from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import (
     ARM_BODY_NAMES,
@@ -33,10 +34,11 @@ class OpenArmV2ReachEnvCfg(OpenArmReachEnvCfg):
         super().__post_init__()
         # The asset's default pose bends the elbows by 90 degrees, as in the V1 task.
         self.scene.robot = OPEN_ARM_V2_BIMANUAL_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
-        # The asset's Newton variant turns the robot's self-collision off, so on Newton the arms would pass through
-        # each other and the torso. Turn it back on there; it costs about 30% of the Newton step time. PhysX
-        # simulates self-collision already, and this setting does not change it.
-        self.scene.robot.spawn.articulation_props = [NewtonArticulationCfg(self_collision_enabled=True)]
+        # Arm-to-arm and arm-to-torso contact can end a reach episode on either backend.
+        self.scene.robot.spawn.articulation_props = [
+            PhysxArticulationCfg(enabled_self_collisions=True),
+            NewtonArticulationCfg(self_collision_enabled=True),
+        ]
         # The V2 grasp sites follow the target convention already.
         set_tcp_targets(self, TCP_SITES, (0.0, 0.0, 0.0, 1.0), "openarm_body_link0", pos_x=(0.25, 0.45))
         # The targets are in the asset's arm origin frame.

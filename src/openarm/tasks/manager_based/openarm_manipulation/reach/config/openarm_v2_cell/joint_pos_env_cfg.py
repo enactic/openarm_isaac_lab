@@ -43,8 +43,6 @@ class OpenArmV2CellReachEnvCfg(OpenArmV2ReachEnvCfg):
         self.scene.robot.spawn.workstation_collisions = True
         # For the contact sensors, as on the Bi robot.
         self.scene.robot.spawn.activate_contact_sensors = True
-        # Self-collision on Newton too, as in V2 reach Bi: the asset's Newton variant turns it off. On PhysX this
-        # writes the value the asset has already.
         self.scene.robot.spawn.articulation_props.enabled_self_collisions = True
         self.scene.env_spacing = 3.0
         self.scene.ee_frame = tcp_sensor_cfg(

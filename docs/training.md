@@ -11,7 +11,7 @@ isaaclab train --rl_library rsl_rl --task Isaac-Reach-OpenArm-V2-Bi-v0 --num_env
 isaaclab train --rl_library rsl_rl --task Isaac-Reach-OpenArm-V2-Bi-v0 --num_envs 64 physics=newton_mjwarp
 ```
 
-The robot spawner selects the corresponding USD variant for each instance. Cell tasks enable contact with the workstation tabletop and enclosure on both backends. Append `env.scene.robot.spawn.workstation_collisions=false` to the command to disable workstation collisions for an experiment.
+The robot spawner selects the corresponding USD variant for each instance. All PhysX training environments enable robot self-collision and respect the asset’s pair exclusions. Cell tasks enable contact with the workstation tabletop and enclosure on both backends. Append `env.scene.robot.spawn.workstation_collisions=false` to the command to disable workstation collisions for an experiment.
 
 ## RL libraries
 

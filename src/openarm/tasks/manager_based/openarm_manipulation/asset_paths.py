@@ -21,7 +21,7 @@ from pathlib import Path
 from isaaclab.sim.utils import clone
 
 ASSET_REPO = "enactic/openarm-isaac-assets"
-ASSET_REVISION = "58598e637d715e43bf88bab35025bb265e2dc5bd"
+ASSET_REVISION = "f1a5be64ad13e00c35b07f1e1f15c39a0a2fe34a"
 MODELS = ("v1_single", "v1_bimanual", "v2_bimanual", "v2_cell")
 
 

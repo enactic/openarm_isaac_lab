@@ -16,6 +16,7 @@
 
 from isaaclab.assets.articulation import ArticulationCfg
 from isaaclab.utils import configclass
+from isaaclab_physx.sim.schemas import PhysxArticulationCfg
 
 from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v1_unimanual import OPEN_ARM_CFG, TCP_SITE
 from openarm.tasks.manager_based.openarm_manipulation.joint_actions import (
@@ -49,6 +50,7 @@ class OpenArmReachEnvCfg(ReachEnvCfg):
                 },
             ),
         )
+        self.scene.robot.spawn.articulation_props = [PhysxArticulationCfg(enabled_self_collisions=True)]
 
         # Targets in the frame of the arm's base, in front of the TCP's start position (0.41 m ahead, 0.34 m up),
         # as in the bimanual tasks.
