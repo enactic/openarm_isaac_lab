@@ -36,7 +36,10 @@ setup(
     package_dir={"": "src"},
     packages=find_packages(where="src"),
     package_data={"": ["*.yaml"]},
-    entry_points={"isaaclab.tasks": ["openarm = openarm.tasks"]},
+    entry_points={
+        "isaaclab.tasks": ["openarm = openarm.tasks"],
+        "console_scripts": ["openarm-isaac-ros2 = openarm.ros2_sim:main"],
+    },
     author=EXTENSION_TOML_DATA["package"]["author"],
     maintainer=EXTENSION_TOML_DATA["package"]["maintainer"],
     url=EXTENSION_TOML_DATA["package"]["repository"],
