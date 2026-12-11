@@ -1,148 +1,114 @@
 # OpenArm Isaac Lab
 
-[![IsaacSim](https://img.shields.io/badge/IsaacSim-5.1.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/index.html)
-[![Isaac Lab](https://img.shields.io/badge/IsaacLab-2.3.0-silver)](https://isaac-sim.github.io/IsaacLab)
-[![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://docs.python.org/3/whatsnew/3.11.html)
-[![Linux platform](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://releases.ubuntu.com/22.04/)
-[![License](https://img.shields.io/badge/license-Apache2.0-yellow.svg)](https://opensource.org/license/apache-2-0)
+[![IsaacSim](https://img.shields.io/badge/IsaacSim-6.2.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html)
+[![Isaac Lab](https://img.shields.io/badge/IsaacLab-3.0.0-silver)](https://isaac-sim.github.io/IsaacLab/v3.0.0/)
+[![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://docs.python.org/3.12/)
+[![Linux platform](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html)
+[![License](https://img.shields.io/badge/license-Apache2.0-yellow.svg)](LICENSE.txt)
 
-## Overview
+OpenArm manipulation environments for Isaac Lab 3.0.0 and Isaac Sim 6.2.0. Train or replay policies on PhysX or Newton, inspect the robot assets, or control a simulated robot over ROS 2.
 
-This repository provides simulation and learning environments for the **OpenArm robotic platform**, built on **NVIDIA Isaac Sim** and **Isaac Lab**.
-It enables research and development in **reinforcement learning (RL)**, **imitation learning (IL)**, **teleoperation**, and **sim-to-real transfer** for both **unimanual (single-arm)** and **bimanual (dual-arm)** robotic systems.
+[Installation](#installation) · [Training](docs/training.md) · [Examples](docs/examples.md) · [ROS 2](docs/ros2.md)
 
-### What this repo offers
-- **Isaac Sim models** for OpenArm robots.
-- **Isaac Lab training environments** for RL tasks (reach, lift a cube, open a drawer).
-- **Imitation learning**, **teleoperation interfaces**, and **sim-to-sim / sim-to-real transfer pipelines** are currently under development and will be available soon.
+## Tasks
 
-This repository has been tested with:
-- **Ubuntu 22.04**
-- **Isaac Sim v5.1.0**
-- **Isaac Lab v2.3.0**
-- **Python 3.11**
+Isaac Lab 3.0 Contrib includes OpenArm examples for unimanual and bimanual reach, plus unimanual cube lifting and drawer opening, carried over from this repository's Isaac Lab 2.3 release. This package adapts those tasks to the current OpenArm assets, the V1 arm and the V2 robot on its pedestal or in the Cell workstation, and adds tray lifting and ball handover. All 12 tasks have been trained on both PhysX and Newton.
 
----
+| Task | V1 | V2 pedestal | V2 Cell |
+| --- | --- | --- | --- |
+| Reach | `Isaac-Reach-OpenArm-v0` (unimanual)<br>`Isaac-Reach-OpenArm-Bi-v0` (bimanual) | `Isaac-Reach-OpenArm-V2-Bi-v0` | `Isaac-Reach-OpenArm-V2-Cell-v0` |
+| Cube lift | `Isaac-Lift-Cube-OpenArm-v0` | `Isaac-Lift-Cube-OpenArm-V2-Bi-v0` | `Isaac-Lift-Cube-OpenArm-V2-Cell-v0` |
+| Drawer opening | `Isaac-Open-Drawer-OpenArm-v0` | `Isaac-Open-Drawer-OpenArm-V2-Bi-v0` | |
+| Tray lift (new) | | `Isaac-Lift-Tray-OpenArm-V2-Bi-v0` | `Isaac-Lift-Tray-OpenArm-V2-Cell-v0` |
+| Ball handover (new) | | | `Isaac-Handover-Ball-OpenArm-V2-Cell-v0` |
 
-## Index
-- [OpenArm Isaac Lab](#openarm-isaac-lab)
-  - [Overview](#overview)
-    - [What this repo offers](#what-this-repo-offers)
-  - [Index](#index)
-  - [Installation Guide](#installation-guide)
-    - [(Option 1) Docker installation (linux only)](#option-1-docker-installation-linux-only)
-    - [(Option 2) Local installation](#option-2-local-installation)
-  - [Reinforcement Learning (RL)](#reinforcement-learning-rl)
-    - [Training Model](#training-model)
-    - [Replay Trained Model](#replay-trained-model)
-    - [Analyze logs](#analyze-logs)
-  - [Sim2sim](#sim2sim)
-  - [Sim2Real Deployment using OpenArm](#sim2real-deployment-using-openarm)
-  - [Related links](#related-links)
-  - [License](#license)
-  - [Code of Conduct](#code-of-conduct)
+In the Cell, the lifter stays at its starting height, and contacts between the arms and the tabletop or enclosure are simulated on both backends.
 
-## Installation Guide
+Each animation shows one environment in slow motion.
 
-### (Option 1) Docker installation (linux only)
+<img src="video/reach-v2-bimanual.gif" width="300" align="right" alt="Both arms of the V2 pedestal robot following successive pose targets">
 
-1. Pull the minimal Isaac Lab container
-```bash
-docker pull nvcr.io/nvidia/isaac-lab:2.3.0
-```
+**Reach.** Each gripper tracks a pose target; all targets must be reached at once, within 5 cm and 0.2 rad. Unlike the Contrib reach, the error is measured at the grasp point defined in the USD asset rather than at the hand link, and the bimanual reach tasks keep gravity on.
 
-2. Create container
-```bash
-xhost +
-docker run --name isaac-lab --entrypoint bash -it --gpus all --rm -e "ACCEPT_EULA=Y" --network=host \
-   -e "PRIVACY_CONSENT=Y" \
-   -e DISPLAY \
-   -v $HOME/.Xauthority:/root/.Xauthority \
-   -v ~/docker/isaac-sim/cache/kit:/isaac-sim/kit/cache:rw \
-   -v ~/docker/isaac-sim/cache/ov:/root/.cache/ov:rw \
-   -v ~/docker/isaac-sim/cache/pip:/root/.cache/pip:rw \
-   -v ~/docker/isaac-sim/cache/glcache:/root/.cache/nvidia/GLCache:rw \
-   -v ~/docker/isaac-sim/cache/computecache:/root/.nv/ComputeCache:rw \
-   -v ~/docker/isaac-sim/logs:/root/.nvidia-omniverse/logs:rw \
-   -v ~/docker/isaac-sim/data:/root/.local/share/ov/data:rw \
-   -v ~/docker/isaac-sim/documents:/root/Documents:rw \
-   nvcr.io/nvidia/isaac-lab:2.3.0
-```
+<br clear="right">
 
-3. Clone git at your HOME directory
-```bash
-cd /workspace
-git clone git@github.com:enactic/openarm_isaac_lab.git
-```
+<img src="video/cube-lift-v2-bimanual.gif" width="300" align="right" alt="A V2 gripper picking up a cube from the table and lifting it to its goal">
 
-4. Install python package with
-```bash
-cd openarm_isaac_lab
-python -m pip install -e source/openarm
-```
+**Cube lift.** A gripper lifts a cube to a goal position. The lift rewards count only while the cube stays within 6 cm of a gripper, and arm actions are increments from the measured joint positions. On V2, either hand may take the cube.
 
-5. With this command, you can verify that OpenArm package has been properly installed and check all the environments where it can be executed.
-```bash
-python ./scripts/tools/list_envs.py
-```
+<br clear="right">
 
-### (Option 2) Local installation
+<img src="video/drawer-v2-bimanual.gif" width="300" align="right" alt="The V2 pedestal robot pulling the bottom drawer open with its left gripper">
 
-It is assumed that you have created a virtual environment named env_isaaclab using miniconda or anaconda and will be working within that environment.
+**Drawer opening.** The V1 unimanual robot pulls the bottom drawer 30 cm open. On the V2 bimanual robot, the left arm opens the drawer while the right arm holds position. On Newton, a stiffer drawer stop keeps the drawer from springing back. As in Isaac Lab, opening is rewarded without a grasp, so trained policies tend to hook the handle.
 
-1. Clone git at your HOME directory
-```bash
-cd ~
-git clone git@github.com:enactic/openarm_isaac_lab.git
-```
+<br clear="right">
 
-2. Activate your virtual env which contains Isaac Lab package
-```bash
-conda activate env_isaaclab
-```
+<img src="video/tray-lift-v2-bimanual.gif" width="300" align="right" alt="Both V2 grippers lifting a blue tray level by its two handles">
 
-3. Install python package with
-```bash
-cd openarm_isaac_lab
-python -m pip install -e source/openarm
-```
+**Tray lift.** Both grippers grasp a tray by its handles and lift it level to a goal. Excessive grip force is penalized.
 
-4. With this command, you can verify that OpenArm package has been properly installed and check all the environments where it can be executed.
-```bash
-python ./scripts/tools/list_envs.py
-```
+<br clear="right">
 
-## Reinforcement Learning (RL)
-You can run different tasks and policies.
+<img src="video/handover-v2-cell.gif" width="300" align="right" alt="The Cell robot picking up the ball, passing it to its right gripper and returning home">
 
-Replace `<TASK_NAME>` and `<POLICY_NAME>` with one of the following available tasks:
+**Ball handover.** The left gripper picks up a ball and passes or tosses it to the right gripper, then both arms return to their initial pose with the ball in the right gripper. The ball may not touch the enclosure, nor the table after pickup. The arm targets move no faster than the joint velocity limits. Play a checkpoint on the backend it was trained on.
 
-| Task Description        | Task Name                      | Policy Name                         | Demo                                |
-| ----------------------- | ------------------------------ | ----------------------------------- | ------------------------------------ |
-| Reach target position   | `Isaac-Reach-OpenArm-v0`       | `rsl_rl`, `rl_games`, `skrl`        | <img src="video/openarm-reach-demo.gif" width="400"/>          |
-| Lift a cube             | `Isaac-Lift-Cube-OpenArm-v0`   | `rsl_rl`, `rl_games`, `skrl` | <img src="video/openarm-lift-demo.gif" width="400"/>           |
-| Open a cabinet's drawer | `Isaac-Open-Drawer-OpenArm-v0` | `rsl_rl`, `rl_games`, `skrl`        | <img src="video/openarm-drawer-demo.gif" width="400"/>         |
-| Reach target position (Bimanual)  | `Isaac-Reach-OpenArm-Bi-v0`    | `rsl_rl`, `rl_games`, `skrl`        | <img src="video/openarm-bi-reach-demo.gif" width="400"/>          |
+<br clear="right">
 
-### Training Model
+### Changes from the Isaac Lab setup
+
+- **Newton.** The tasks use the MuJoCo Warp settings of the assets with two substeps (four for the drawer). Newton does not enforce joint velocity limits, so overspeed is penalized and ends the episode above 1.5 times the limit.
+- **Collisions.** In tasks with bimanual control, an arm touching the other arm, the robot's body or the Cell enclosure ends the episode.
+- **Training.** The drawer, Cell reach, tray and handover tasks smooth the arm targets with a moving average. Most tasks penalize the outer 10% of each joint's range, and the RSL-RL configurations of bimanual reach, V2 cube lift and tray lift use left-right mirror augmentation.
+
+## Installation
+
+These commands use Linux, Python 3.12 and `uv`. Start in the root of the OpenArm checkout containing this README. If you already have an [Isaac Lab v3.0.0](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0) environment with Isaac Sim 6.2, activate it and skip to the editable install.
 
 ```bash
-python ./scripts/reinforcement_learning/<POLICY_NAME>/train.py --task <TASK_NAME> --headless
+git clone --depth 1 --branch v3.0.0 https://github.com/isaac-sim/IsaacLab.git ../IsaacLab
+(cd ../IsaacLab && uv sync --frozen --python 3.12 --extra isaacsim)
+source ../IsaacLab/.venv/bin/activate
 ```
 
-### Replay Trained Model
+In the activated environment, install OpenArm and check that its tasks are registered.
 
 ```bash
-python ./scripts/reinforcement_learning/<POLICY_NAME>/play.py --task <TASK_NAME> --num_envs 64
+uv pip install -e .
+isaaclab list_envs --keyword OpenArm
 ```
 
-### Analyze logs
+The keyword filter also lists OpenArm environments from Isaac Lab itself. The [task catalog](#tasks) identifies the environments supplied by this project.
+
+On first use, the package downloads its pinned [OpenArm 2026.12.03_01 USD library](https://huggingface.co/datasets/enactic/openarm-isaac-assets/tree/f1a5be64ad13e00c35b07f1e1f15c39a0a2fe34a/OpenArm_Library/usd). Set `HF_HUB_OFFLINE=1` to reuse a complete cached download, or point `OPENARM_USD_DIR` at the `usd` directory of an unpacked library.
+
+## Train and play
+
+Start a V2 bimanual Reach run with 64 environments.
 
 ```bash
-python -m tensorboard.main --logdir=logs
+isaaclab train --rl_library rsl_rl --task Isaac-Reach-OpenArm-V2-Bi-v0 --num_envs 64 physics=isaacsim_physx
 ```
 
-And open the google and go to `http://localhost:6006/`
+See [Training and playback](docs/training.md) for Newton, RL library configurations, checkpoint playback and Cell task settings.
+
+## Examples
+
+Run the scripts from the repository root. The [simulation examples guide](docs/examples.md) includes the commands and keyboard controls.
+
+| Example | What you can do |
+| --- | --- |
+| <a name="preview-the-assets"></a>[Asset preview](docs/examples.md#preview-the-assets) | Open a robot or a local USD and inspect its collision geometry. |
+| <a name="cell-front-view"></a>[Cell front view](docs/examples.md#cell-front-view) | Look through the enclosure from an operator window while the mounted cameras see the panels. |
+| <a name="joint-trajectory"></a>[Joint trajectory](docs/examples.md#joint-trajectory) | Move the arms and compare tracking with and without gravity feedforward. |
+| <a name="mounted-camera-videos"></a>[Mounted camera videos](docs/examples.md#mounted-camera-videos) | Record RGB from the V2 head, wrists and Cell ceiling. |
+| <a name="indoor-scene"></a>[Indoor scene](docs/examples.md#indoor-scene) | Build a room, place lights and adjust the observer camera exposure. |
+| <a name="keyboard-task-scene"></a>[Keyboard task scene](docs/examples.md#keyboard-task-scene) | Use both grippers to manipulate a cube from the Cell head camera. |
+
+### ROS 2 joint control
+
+Start the robot in Isaac Sim and send a named joint target from a second terminal. The [ROS 2 guide](docs/ros2.md) covers both processes, their dependencies and the topics to inspect.
 
 ## Related links
 
