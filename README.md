@@ -112,11 +112,15 @@ Start the robot in Isaac Sim and send a named joint target from a second termina
 
 ## Related links
 
-[OpenArm documentation](https://docs.openarm.dev/) · [Contributing](CONTRIBUTING.md) · [Discord](https://discord.gg/FsZaZ4z3We) · [Contact](mailto:openarm@enactic.ai)
+* Read the [documentation](https://docs.openarm.dev/)
+* Join the community on [Discord](https://discord.gg/FsZaZ4z3We)
+* Contact us through <openarm@enactic.ai>
 
 ## License
 
-[Apache License 2.0](LICENSE.txt) · Copyright 2025 Enactic, Inc.
+[Apache License 2.0](LICENSE.txt)
+
+Copyright 2025 Enactic, Inc.
 
 ## Code of Conduct
 
