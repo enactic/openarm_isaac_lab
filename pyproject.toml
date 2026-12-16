@@ -13,5 +13,41 @@
 # limitations under the License.
 
 [build-system]
-requires = ["setuptools", "wheel", "toml"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "openarm"
+version = "0.1.0"
+description = "OpenArm Isaac Lab integration"
+authors = [{ name = "Enactic, Inc." }]
+maintainers = [{ name = "Enactic, Inc." }]
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["extension", "isaaclab"]
+classifiers = [
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psutil",
+    "huggingface-hub>=0.34",
+]
+
+[project.urls]
+Changelog = "https://github.com/enactic/openarm_isaac_lab/releases"
+Issues = "https://github.com/enactic/openarm_isaac_lab/issues"
+Repository = "https://github.com/enactic/openarm_isaac_lab"
+
+[project.entry-points."isaaclab.tasks"]
+openarm = "openarm.tasks"
+
+[project.scripts]
+openarm-isaac-ros2 = "openarm.ros2_sim:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
