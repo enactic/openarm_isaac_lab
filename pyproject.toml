@@ -31,7 +31,6 @@ classifiers = [
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "psutil",
     "huggingface-hub>=0.34",
     "isaaclab>=3.0.0",
 ]
