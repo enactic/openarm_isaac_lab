@@ -48,10 +48,10 @@ def add_camera_subject(asset):
         table.func("/World/Table", table, translation=(0.50, 0, 0.38))
         block_x, surface_z = 0.50, 0.40
     else:
-        from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_cell import (
+        from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v2_cell import (
             OPEN_ARM_V2_CELL_CFG,
         )
-        from openarm.tasks.manager_based.openarm_manipulation.v2_tabletop import (
+        from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.v2_tabletop import (
             CELL_TABLE_TOP,
         )
 

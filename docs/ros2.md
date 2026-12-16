@@ -1,6 +1,6 @@
 # ROS 2 joint control
 
-Start one robot in an Isaac Sim terminal and control it from a ROS 2 terminal. The simulator uses PhysX and the ROS 2 joint graph included in the robot asset. The [source example](../scripts/examples/robot_ros2.py) and the installed `openarm-isaac-ros2` command use the [same launcher](../src/openarm/ros2_sim.py).
+Start one robot in an Isaac Sim terminal and control it from a ROS 2 terminal. The simulator uses PhysX and the ROS 2 joint graph included in the robot asset. The [source example](../scripts/examples/robot_ros2.py) and the installed `openarm-isaac-lab-ros2` command use the [same launcher](../src/openarm_isaac_lab/ros2_sim.py).
 
 ## Start the simulator
 

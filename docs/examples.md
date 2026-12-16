@@ -21,7 +21,7 @@ To add that window to an Isaac Lab script, call the same helper after resetting 
 
 ```python
 from omni.kit.viewport.utility import get_active_viewport
-from openarm.tasks.manager_based.openarm_manipulation.cell_front_view import close_cell_front, show_cell_front
+from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.cell_front_view import close_cell_front, show_cell_front
 
 robot_prim = scene.stage.GetPrimAtPath(f"{scene.env_prim_paths[0]}/Robot")
 show_cell_front(get_active_viewport(), robot_prim)
@@ -90,4 +90,4 @@ python scripts/examples/simple_task_scene.py --backend newton
 
 Focus the Kit window. Hold **Shift** with the three motion pairs to rotate the tool in pitch, roll and yaw. **Backspace** resets the robot and cube. **Esc** exits.
 
-Each hand tracks its grasp frame using its own seven arm joints. Gravity feedforward is enabled by default. Run with `--no-gravity-compensation` to compare tracking under the same scene gravity. The scene uses 120 physics steps and 30 control updates per simulated second. The [Cell spawner](../src/openarm/tasks/manager_based/openarm_manipulation/asset_paths.py) selects the USD backend variant, enables workstation contacts when requested, and applies Newton's finger stop, mimic and contact settings. PhysX uses the [Cell's articulation iterations](../src/openarm/tasks/manager_based/openarm_manipulation/assets/openarm_v2_cell.py). Newton uses the [manipulation solver configuration](../src/openarm/tasks/manager_based/openarm_manipulation/physics.py) with two substeps.
+Each hand tracks its grasp frame using its own seven arm joints. Gravity feedforward is enabled by default. Run with `--no-gravity-compensation` to compare tracking under the same scene gravity. The scene uses 120 physics steps and 30 control updates per simulated second. The [Cell spawner](../src/openarm_isaac_lab/tasks/manager_based/openarm_manipulation/asset_paths.py) selects the USD backend variant, enables workstation contacts when requested, and applies Newton's finger stop, mimic and contact settings. PhysX uses the [Cell's articulation iterations](../src/openarm_isaac_lab/tasks/manager_based/openarm_manipulation/assets/openarm_v2_cell.py). Newton uses the [manipulation solver configuration](../src/openarm_isaac_lab/tasks/manager_based/openarm_manipulation/physics.py) with two substeps.

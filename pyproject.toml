@@ -17,7 +17,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "openarm"
+name = "openarm_isaac_lab"
 version = "0.1.0"
 description = "OpenArm Isaac Lab integration"
 authors = [{ name = "Enactic, Inc." }]
@@ -41,10 +41,10 @@ Issues = "https://github.com/enactic/openarm_isaac_lab/issues"
 Repository = "https://github.com/enactic/openarm_isaac_lab"
 
 [project.entry-points."isaaclab.tasks"]
-openarm = "openarm.tasks"
+openarm_isaac_lab = "openarm_isaac_lab.tasks"
 
 [project.scripts]
-openarm-isaac-ros2 = "openarm.ros2_sim:main"
+openarm-isaac-lab-ros2 = "openarm_isaac_lab.ros2_sim:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
