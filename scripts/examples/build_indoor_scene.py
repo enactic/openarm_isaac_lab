@@ -95,7 +95,7 @@ def build_scene(args):
     import omni.usd
     from omni.kit.viewport.utility import get_active_viewport
     from pxr import Gf, Sdf, UsdGeom, UsdLux
-    from openarm.tasks.manager_based.openarm_manipulation.asset_paths import asset_usd_path
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.asset_paths import asset_usd_path
 
     context = omni.usd.get_context()
     context.new_stage()

@@ -33,7 +33,7 @@ def simulation_cfg(backend, device, render_interval):
     from isaaclab import sim
     from isaaclab_physx.physics import PhysxCfg
 
-    from openarm.tasks.manager_based.openarm_manipulation.physics import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.physics import (
         manipulation_newton_mjwarp_cfg,
     )
 
@@ -44,24 +44,24 @@ def simulation_cfg(backend, device, render_interval):
 def create_scene(asset):
     from isaaclab.scene import InteractiveScene
 
-    from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v1_bimanual import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v1_bimanual import (
         OPEN_ARM_CFG as OPEN_ARM_V1_BIMANUAL_CFG,
     )
-    from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v1_unimanual import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v1_unimanual import (
         OPEN_ARM_CFG,
     )
-    from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import (
         FINGER_OPEN,
         OPEN_ARM_V2_BIMANUAL_CFG,
     )
-    from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_cell import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v2_cell import (
         OPEN_ARM_V2_CELL_CFG,
     )
 
-    from openarm.tasks.manager_based.openarm_manipulation.reach.reach_bi_env_cfg import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.reach.reach_bi_env_cfg import (
         ReachSceneCfg as BimanualReachSceneCfg,
     )
-    from openarm.tasks.manager_based.openarm_manipulation.reach.reach_env_cfg import (
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.reach.reach_env_cfg import (
         ReachSceneCfg as SingleArmReachSceneCfg,
     )
 
@@ -161,7 +161,7 @@ def main():
         if args.cell_front:
             from omni.kit.viewport.utility import get_active_viewport
 
-            from openarm.tasks.manager_based.openarm_manipulation.cell_front_view import (
+            from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.cell_front_view import (
                 close_cell_front,
                 show_cell_front,
             )

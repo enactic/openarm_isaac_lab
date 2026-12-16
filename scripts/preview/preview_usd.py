@@ -117,7 +117,7 @@ async def open_asset(asset, asset_name, args):
     frame_viewport_prims(get_active_viewport(), frame_paths)
     viewport = get_active_viewport()
     if args.cell_front:
-        from openarm.tasks.manager_based.openarm_manipulation.cell_front_view import (
+        from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.cell_front_view import (
             CELL_FRONT_EYE,
             CELL_FRONT_TARGET,
             show_cell_front,
@@ -165,7 +165,7 @@ def run_preview(app, args):
         asset_name = None
     else:
         # Imported after the app starts: it loads the task package, which needs Isaac Sim.
-        from openarm.tasks.manager_based.openarm_manipulation.asset_paths import asset_usd_path
+        from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.asset_paths import asset_usd_path
 
         asset = asset_usd_path(args.asset)
         asset_name = args.asset
@@ -189,7 +189,7 @@ def run_preview(app, args):
             for _ in range(3):
                 app.update()
         if args.cell_front:
-            from openarm.tasks.manager_based.openarm_manipulation.cell_front_view import close_cell_front
+            from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.cell_front_view import close_cell_front
 
             close_cell_front()
 

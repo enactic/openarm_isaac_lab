@@ -20,6 +20,6 @@ In a second terminal with ROS 2 sourced, run ros2_wrist_command.py for the same 
 """
 
 if __name__ == "__main__":
-    from openarm.ros2_sim import main
+    from openarm_isaac_lab.ros2_sim import main
 
     raise SystemExit(main())

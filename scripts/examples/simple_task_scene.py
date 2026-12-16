@@ -38,10 +38,10 @@ def build_scene():
     from isaaclab.assets import RigidObjectCfg
     from isaaclab.scene import InteractiveScene
     from isaaclab.utils import configclass
-    from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_cell import OPEN_ARM_V2_CELL_CFG
-    from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import FINGER_OPEN
-    from openarm.tasks.manager_based.openarm_manipulation.reach.reach_bi_env_cfg import ReachSceneCfg
-    from openarm.tasks.manager_based.openarm_manipulation.v2_tabletop import CELL_TABLE_TOP
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v2_cell import OPEN_ARM_V2_CELL_CFG
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import FINGER_OPEN
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.reach.reach_bi_env_cfg import ReachSceneCfg
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.v2_tabletop import CELL_TABLE_TOP
 
     # The Cell spawner selects the backend USD variant. For Newton it also applies the
     # finger joint stops, mimic equality and fingertip contact settings before physics starts.
@@ -84,7 +84,10 @@ class Arm:
         import torch
         from isaaclab.controllers import DifferentialIKController, DifferentialIKControllerCfg
         from pxr import UsdGeom
-        from openarm.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import FINGER_OPEN, TCP_SITES
+        from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.assets.openarm_v2_bimanual import (
+            FINGER_OPEN,
+            TCP_SITES,
+        )
 
         self.robot = robot
         self.keys = KEYS[side]
@@ -217,7 +220,7 @@ def main():
     # implicitfast, elliptic friction and two MuJoCo Warp substeps per physics step.
     import isaaclab.sim as sim_utils
     from isaaclab_physx.physics import PhysxCfg
-    from openarm.tasks.manager_based.openarm_manipulation.physics import manipulation_newton_mjwarp_cfg
+    from openarm_isaac_lab.tasks.manager_based.openarm_manipulation.physics import manipulation_newton_mjwarp_cfg
 
     physics = PhysxCfg() if args.backend == "physx" else manipulation_newton_mjwarp_cfg(num_substeps=2)
     cfg = sim_utils.SimulationCfg(dt=DT, device=args.device, physics=physics, render_interval=CONTROL_STEPS)
