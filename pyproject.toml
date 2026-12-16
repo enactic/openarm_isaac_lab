@@ -24,7 +24,7 @@ authors = [{ name = "Enactic, Inc." }]
 maintainers = [{ name = "Enactic, Inc." }]
 license = "Apache-2.0"
 readme = "README.md"
-keywords = ["extension", "isaaclab"]
+keywords = ["isaaclab"]
 classifiers = [
     "Natural Language :: English",
     "Programming Language :: Python :: 3.12",
