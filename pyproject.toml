@@ -18,7 +18,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openarm_isaac_lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "OpenArm Isaac Lab integration"
 authors = [{ name = "Enactic, Inc." }]
 maintainers = [{ name = "Enactic, Inc." }]
